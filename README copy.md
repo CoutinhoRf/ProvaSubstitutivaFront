@@ -16,7 +16,7 @@ O backend precisa permitir a origem do frontend no CORS, incluindo o header Auth
 ## Contrato da API
 
 - GET /gerencias retorna um array ou uma página Spring com array em `content`.
-- POST /gerencias registra a sprint criada na aba **Registrar sprint**. Após sucesso, a interface volta à lista e recarrega os registros. Aceita resposta sem corpo.
+- POST /gerencias registra o evento criada na aba **Registrar evento**. Após sucesso, a interface volta à lista e recarrega os registros. Aceita resposta sem corpo.
 - Ambas as requisições enviam Authorization: Bearer com token obtido pelo SDK Auth0 antes de cada operação.
 
 Exemplo de corpo do POST:
@@ -24,14 +24,14 @@ Exemplo de corpo do POST:
 ```json
 {
   "titulo": "Melhorar o fluxo de reservas",
-  "prioridade": "ALTA",
+  "local": "São Paulo",
   "avliadoEmail": "avaliado@insper.edu.br",
   "descricao": "Validar e simplificar a confirmação da reserva.",
   "dataGerenciação": "2026-11-25"
 }
 ```
 
-O backend gera o ID e o frontend o exibe na lista. Os nomes `avliadoEmail` e `dataGerenciação` seguem o modelo Spring. A data é enviada como YYYY-MM-DD (LocalDate). O campo `prioridade` recebe um valor do enum Spring, `BAIXA`, `MEDIA` ou `ALTA`.
+O backend gera o ID e o frontend o exibe na lista. Os nomes `avliadoEmail` e `dataGerenciação` seguem o modelo Spring. A data é enviada como YYYY-MM-DD (LocalDate). O campo `local` recebe um valor de string editável.
 
 ## Verificar
 

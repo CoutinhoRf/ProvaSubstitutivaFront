@@ -6,15 +6,11 @@ const defaultApiUrl = import.meta.env.DEV ? 'http://localhost:8080' : '/api'
 const apiUrl = (import.meta.env.VITE_API_URL || defaultApiUrl).replace(/\/+$/, '')
 const path = import.meta.env.VITE_GERENCIAS_PATH || import.meta.env.VITE_AVALIAS_PATH || '/gerencias'
 const endpoint = `${apiUrl}/${path.replace(/^\/+/, '')}`
-const emptyForm = { titulo: '', prioridade: '', avliadoEmail: '', descricao: '', dataGerenciação: '' }
-const priorities = [
-  { value: 'BAIXA', label: 'Baixa' },
-  { value: 'MEDIA', label: 'Média' },
-  { value: 'ALTA', label: 'Alta' },
-]
+const emptyForm = { titulo: '', local: '', avliadoEmail: '', descricao: '', dataGerenciação: '' }
+
 const tabs = [
   { id: 'gerenciamentos', label: 'Gerenciamentos' },
-  { id: 'registrar-sprint', label: 'Registrar gerenciamento' },
+  { id: 'registrar-evento', label: 'Registrar eventos' },
 ]
 
 function requestError(response) {
@@ -100,6 +96,7 @@ export default function Gerencia({ onNavigate }) {
       titulo: formData.titulo.trim(),
       avliadoEmail: formData.avliadoEmail.trim(),
       descricao: formData.descricao.trim(),
+      local: formData.local.trim(),
     }
     if (Object.values(payload).some((value) => !value)) {
       setFormError('Preencha todos os campos.')
@@ -115,12 +112,12 @@ export default function Gerencia({ onNavigate }) {
       })
       if (!response.ok) throw new Error(requestError(response))
       setFormData(emptyForm)
-      setSuccess('Sprint registrada com sucesso.')
+      setSuccess('Evento registrada com sucesso.')
       setRefreshCount((count) => count + 1)
       setActiveTab(tabs[0].id)
       listTab.current?.focus()
     } catch (err) {
-      setFormError(err.message || 'Erro ao registrar sprint.')
+      setFormError(err.message || 'Erro ao registrar evento.')
     } finally {
       setSubmitting(false)
     }
@@ -129,7 +126,7 @@ export default function Gerencia({ onNavigate }) {
   return (
     <main className="app-shell">
       <header className="page-header">
-        <div><p className="eyebrow">Gerencia</p><h1>Gerenciamentos</h1></div>
+        <div><p className="eyebrow">Gerencia</p><h1>Gerenciador de eventos</h1></div>
         <nav aria-label="Navegação principal">
           <button className="secondary" onClick={() => onNavigate('home')}>Início</button>
           <LogoutButton />
@@ -154,30 +151,27 @@ export default function Gerencia({ onNavigate }) {
         ))}
       </div>
       {success && <p role="status" className="success">{success}</p>}
-      <section className="panel" role="tabpanel" id="panel-registrar-sprint" aria-labelledby="tab-registrar-sprint" hidden={activeTab !== 'registrar-sprint'}>
-        <h2>Nova sprint</h2>
+      <section className="panel" role="tabpanel" id="panel-registrar-evento" aria-labelledby="tab-registrar-evento" hidden={activeTab !== 'registrar-evento'}>
+        <h2>Nova evento</h2>
         <form onSubmit={handleSubmit}>
           <fieldset disabled={submitting} className="form-grid">
             <label>Título
               <input type="text" name="titulo" value={formData.titulo} onChange={handleInputChange} required />
             </label>
-            <label>Prioridade
-              <select name="prioridade" value={formData.prioridade} onChange={handleInputChange} required>
-                <option value="" disabled>Selecione a prioridade</option>
-                {priorities.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
-              </select>
+            <label>Local
+              <input type="text" name="local" value={formData.local} onChange={handleInputChange} required />
             </label>
             <label>E-mail do avaliado
               <input type="email" name="avliadoEmail" value={formData.avliadoEmail} onChange={handleInputChange} required />
             </label>
-            <label>Data da sprint
+            <label>Data da evento
               <input type="date" name="dataGerenciação" value={formData.dataGerenciação} onChange={handleInputChange} required />
             </label>
             <label className="full-width">Descrição
               <textarea name="descricao" rows="4" value={formData.descricao} onChange={handleInputChange} required />
             </label>
             <div className="full-width">
-              <button type="submit" disabled={submitting}>{submitting ? 'Salvando…' : 'Registrar sprint'}</button>
+              <button type="submit" disabled={submitting}>{submitting ? 'Salvando…' : 'Registrar evento'}</button>
             </div>
           </fieldset>
           {formError && <p role="alert" className="error">{formError}</p>}
@@ -185,18 +179,19 @@ export default function Gerencia({ onNavigate }) {
       </section>
       <section className="panel" role="tabpanel" id="panel-gerenciamentos" aria-labelledby="tab-gerenciamentos" aria-busy={loading} tabIndex={0} hidden={activeTab !== 'gerenciamentos'}>
         <div className="section-header">
-          <h2>Gerenciamentos cadastrados</h2>
+          <h2>Eventos cadastrados</h2>
           <button type="button" className="secondary" disabled={loading || submitting} onClick={() => setRefreshCount((count) => count + 1)}>Atualizar</button>
         </div>
-        {loading ? <p role="status">Carregando gerenciamentos...</p> : listError ? <p role="alert" className="error">{listError}</p> : gerenciamentos.length === 0 ? <p className="muted">Nenhum gerenciamento cadastrado.</p> : (
+        {loading ? <p role="status">Carregando eventos...</p> : listError ? <p role="alert" className="error">{listError}</p> : gerenciamentos.length === 0 ? <p className="muted">Nenhum gerenciamento cadastrado.</p> : (
           <div className="table-scroll">
             <table>
-              <thead><tr><th scope="col">ID</th><th scope="col">Título</th><th scope="col">Prioridade</th><th scope="col">Avaliado</th><th scope="col">Descrição</th><th scope="col">Data</th></tr></thead>
+              <thead><tr><th scope="col">ID</th><th scope="col">Título</th><th scope="col">Local</th><th scope="col">Avaliado</th><th scope="col">Descrição</th><th scope="col">Data</th></tr></thead>
               <tbody>{gerenciamentos.map((gerenciamento) => (
                 <tr key={gerenciamento.id}>
                   <td>{gerenciamento.id}</td>
                   <td>{gerenciamento.titulo || '—'}</td>
-                  <td>{priorities.find(({ value }) => value === gerenciamento.prioridade)?.label ?? (gerenciamento.prioridade || '—')}</td>
+                  <td>{gerenciamento.local || '—'}</td>
+
                   <td>{gerenciamento.avliadoEmail}</td>
                   <td className="comments">{gerenciamento.descricao ?? gerenciamento.comentarios}</td>
                   <td className="date-cell">{formatDate(gerenciamento.dataGerenciação ?? gerenciamento.dataAvaliação)}</td>

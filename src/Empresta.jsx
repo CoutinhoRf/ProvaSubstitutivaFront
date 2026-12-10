@@ -161,7 +161,7 @@ export default function Gerencia({ onNavigate }) {
             <label>Local
               <input type="text" name="local" value={formData.local} onChange={handleInputChange} required />
             </label>
-            <label>E-mail do avaliado
+            <label>E-mail do organizador
               <input type="email" name="avliadoEmail" value={formData.avliadoEmail} onChange={handleInputChange} required />
             </label>
             <label>Data da evento
@@ -185,7 +185,7 @@ export default function Gerencia({ onNavigate }) {
         {loading ? <p role="status">Carregando eventos...</p> : listError ? <p role="alert" className="error">{listError}</p> : gerenciamentos.length === 0 ? <p className="muted">Nenhum gerenciamento cadastrado.</p> : (
           <div className="table-scroll">
             <table>
-              <thead><tr><th scope="col">ID</th><th scope="col">Título</th><th scope="col">Local</th><th scope="col">Avaliado</th><th scope="col">Descrição</th><th scope="col">Data</th></tr></thead>
+              <thead><tr><th scope="col">ID</th><th scope="col">Título</th><th scope="col">Local</th><th scope="col">organizador</th><th scope="col">Descrição</th><th scope="col">Data</th></tr></thead>
               <tbody>{gerenciamentos.map((gerenciamento) => (
                 <tr key={gerenciamento.id}>
                   <td>{gerenciamento.id}</td>

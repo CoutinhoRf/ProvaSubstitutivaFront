@@ -25,7 +25,7 @@ Exemplo de corpo do POST:
 {
   "titulo": "Melhorar o fluxo de reservas",
   "local": "São Paulo",
-  "avliadoEmail": "avaliado@insper.edu.br",
+  "avliadoEmail": "organizador@insper.edu.br",
   "descricao": "Validar e simplificar a confirmação da reserva.",
   "dataGerenciação": "2026-11-25"
 }

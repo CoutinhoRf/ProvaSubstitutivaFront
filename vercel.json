@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+        {
+      "source": "/api/gerencias",
+      "destination": "http://100.58.186.7:8080/gerencias"
+    },
+    {
+      "source": "/api/gerencias/:path*",
+      "destination": "http://100.58.186.7:8080/gerencias/:path*"
+    }
+  ]
+}

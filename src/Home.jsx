@@ -10,10 +10,10 @@ export default function Home({ onNavigate }) {
         <LogoutButton />
       </header>
       <section className="panel">
-        <h2>Seus eventos gerenciados em um só lugar</h2>
-        <p className="muted">Consulte os eventos cadastrados e registre novos eventos.</p>
+        <h2>Suas tarefas gerenciados em um só lugar</h2>
+        <p className="muted">Consulte as tarefas cadastrados e registre novas tarefas.</p>
         <p>Conectado como <strong>{user?.email || user?.name}</strong></p>
-        <button type="button" onClick={() => onNavigate('Gerencia')}>Acessar eventos</button>
+        <button type="button" onClick={() => onNavigate('Gerencia')}>Acessar tarefas</button>
       </section>
     </main>
   )

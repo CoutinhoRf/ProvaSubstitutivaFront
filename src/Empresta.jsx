@@ -10,7 +10,7 @@ const emptyForm = { titulo: '', local: '', avliadoEmail: '', descricao: '', data
 
 const tabs = [
   { id: 'gerenciamentos', label: 'Gerenciamentos' },
-  { id: 'registrar-evento', label: 'Registrar eventos' },
+  { id: 'registrar-evento', label: 'Registrar tarefa' },
 ]
 
 function requestError(response) {
@@ -126,7 +126,7 @@ export default function Gerencia({ onNavigate }) {
   return (
     <main className="app-shell">
       <header className="page-header">
-        <div><p className="eyebrow">Gerencia</p><h1>Gerenciador de eventos</h1></div>
+        <div><p className="eyebrow">Gerencia</p><h1>Gerenciador de tarefas</h1></div>
         <nav aria-label="Navegação principal">
           <button className="secondary" onClick={() => onNavigate('home')}>Início</button>
           <LogoutButton />
@@ -179,10 +179,10 @@ export default function Gerencia({ onNavigate }) {
       </section>
       <section className="panel" role="tabpanel" id="panel-gerenciamentos" aria-labelledby="tab-gerenciamentos" aria-busy={loading} tabIndex={0} hidden={activeTab !== 'gerenciamentos'}>
         <div className="section-header">
-          <h2>Eventos cadastrados</h2>
+          <h2>Tarefas cadastrados</h2>
           <button type="button" className="secondary" disabled={loading || submitting} onClick={() => setRefreshCount((count) => count + 1)}>Atualizar</button>
         </div>
-        {loading ? <p role="status">Carregando eventos...</p> : listError ? <p role="alert" className="error">{listError}</p> : gerenciamentos.length === 0 ? <p className="muted">Nenhum gerenciamento cadastrado.</p> : (
+        {loading ? <p role="status">Carregando tarefas...</p> : listError ? <p role="alert" className="error">{listError}</p> : gerenciamentos.length === 0 ? <p className="muted">Nenhum gerenciamento cadastrado.</p> : (
           <div className="table-scroll">
             <table>
               <thead><tr><th scope="col">ID</th><th scope="col">Título</th><th scope="col">Local</th><th scope="col">organizador</th><th scope="col">Descrição</th><th scope="col">Data</th></tr></thead>
